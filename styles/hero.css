@@ -1,0 +1,129 @@
+/* ═══════════════════════════════════════════════════════════════════
+   OdontoPro — Hero Section
+   ═══════════════════════════════════════════════════════════════════ */
+
+.hero {
+  position: relative;
+  padding-top: clamp(48px, 7vw, 96px);
+  padding-bottom: clamp(64px, 9vw, 120px);
+  overflow: hidden;
+}
+
+.hero-grid {
+  display: grid;
+  grid-template-columns: 1.05fr .95fr;
+  gap: clamp(40px, 6vw, 80px);
+  align-items: center;
+}
+
+.hero h1 {
+  font-size: clamp(40px, 6vw, 88px);
+  margin-bottom: 28px;
+}
+
+.hero .lede   { margin-top: 18px; margin-bottom: 36px; }
+.hero-eyebrow { margin-bottom: 24px; }
+
+.hero-cta {
+  display: flex;
+  gap: 14px;
+  flex-wrap: wrap;
+  align-items: center;
+}
+
+/* ── Trust bar ───────────────────────────────────────────────────── */
+.hero-trust {
+  margin-top: 48px;
+  padding-top: 32px;
+  border-top: 1px solid rgba(13,26,20,.08);
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+}
+.hero-trust .stat .num {
+  font-family: var(--font-display);
+  font-size: clamp(28px, 4vw, 44px);
+  font-weight: 500;
+  color: var(--green-800);
+  line-height: 1;
+  display: block;
+  letter-spacing: -0.02em;
+}
+.hero-trust .stat .lbl {
+  font-size: 12px;
+  color: var(--ink-500);
+  margin-top: 6px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+/* ── Art panel ───────────────────────────────────────────────────── */
+.hero-art {
+  position: relative;
+  aspect-ratio: 4 / 5;
+  border-radius: var(--r-xl);
+  overflow: hidden;
+  box-shadow: var(--shadow-lg);
+  background: linear-gradient(135deg, var(--green-100), var(--cream-100) 65%);
+}
+.hero-art svg { width: 100%; height: 100%; }
+.hero-art img.hero-photo {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  z-index: 1;
+}
+.hero-art::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(15,46,34,.08) 0%, rgba(15,46,34,.28) 100%);
+  z-index: 2;
+  pointer-events: none;
+}
+
+/* ── Floating badges ─────────────────────────────────────────────── */
+.hero-badge {
+  position: absolute;
+  z-index: 3;
+  background: rgba(255,255,255,.94);
+  backdrop-filter: blur(12px);
+  border-radius: var(--r-md);
+  padding: 16px 18px;
+  box-shadow: var(--shadow-md);
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  max-width: 260px;
+}
+.hero-badge.tl { top: 24px;    left: 24px; }
+.hero-badge.br { bottom: 24px; right: 24px; }
+.hero-badge .ico {
+  width: 40px; height: 40px;
+  border-radius: 50%;
+  background: var(--green-800);
+  display: grid; place-items: center;
+  color: var(--cream-100);
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: 18px;
+  flex-shrink: 0;
+}
+.hero-badge h4 { font-size: 13px; font-weight: 600; margin: 0; color: var(--ink-900); }
+.hero-badge p  { font-size: 12px; color: var(--ink-500); margin-top: 2px; }
+
+/* ── Responsive ──────────────────────────────────────────────────── */
+@media (max-width: 880px) {
+  .hero-grid  { grid-template-columns: 1fr; }
+  .hero-art   { order: -1; max-width: 420px; margin: 0 auto; }
+  .hero-trust { grid-template-columns: repeat(3, 1fr); gap: 16px; }
+}
+
+@media (max-width: 480px) {
+  .hero-trust { gap: 8px; }
+  .hero-trust .stat .lbl { font-size: 10px; letter-spacing: 0.03em; }
+  /* avoid the bottom badge overlapping CTA on tiny screens */
+  .hero-badge.br { display: none; }
+}

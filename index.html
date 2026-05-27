@@ -7,20 +7,83 @@
   <title>OdontoPro — Odontologia premium em São Paulo</title>
   <meta name="description" content="Tratamentos odontológicos completos com atendimento humanizado, tecnologia de ponta e preço acessível. Avaliação gratuita."/>
 
+  <!-- Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com"/>
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&family=Roboto+Serif:ital,wght@0,300;0,400;0,500;0,600;1,400;1,500&display=swap"/>
 
-  <link rel="stylesheet" href="styles.css"/>
+  <!--
+    ── Stylesheets ──────────────────────────────────────────────────
+    Load order matters: base tokens must resolve before components
+    reference them. Cascade flows top → bottom.
+  -->
+  <link rel="stylesheet" href="styles/base.css"/>
+  <link rel="stylesheet" href="styles/nav.css"/>
+  <link rel="stylesheet" href="styles/hero.css"/>
+  <link rel="stylesheet" href="styles/sections.css"/>
+  <link rel="stylesheet" href="styles/footer.css"/>
+  <link rel="stylesheet" href="styles/utilities.css"/>
 
-  <script src="https://unpkg.com/react@18.3.1/umd/react.development.js" integrity="sha384-hD6/rw4ppMLGNu3tX5cjIb+uRZ7UkRJ6BPkLpg4hAu/6onKUg4lLsHAs9EBPT82L" crossorigin="anonymous"></script>
-  <script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js" integrity="sha384-u6aeetuaXnQ38mYT8rp6sbXaQe3NL9t+IBXmnYxwkUI2Hw4bsp2Wvmx4yRQF1uAm" crossorigin="anonymous"></script>
-  <script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js" integrity="sha384-m08KidiNqLdpJqLq95G/LEi8Qvjl/xUYll3QILypMoQ65QorJ9Lvtp2RXYGBFj1y" crossorigin="anonymous"></script>
+  <!--
+    ── React + Babel (CDN) ─────────────────────────────────────────
+    Note: swap .development.js → .production.min.js before going live
+    and remove Babel Standalone in favour of a build step (Vite/esbuild).
+  -->
+  <script src="https://unpkg.com/react@18.3.1/umd/react.development.js"
+          integrity="sha384-hD6/rw4ppMLGNu3tX5cjIb+uRZ7UkRJ6BPkLpg4hAu/6onKUg4lLsHAs9EBPT82L"
+          crossorigin="anonymous"></script>
+  <script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js"
+          integrity="sha384-u6aeetuaXnQ38mYT8rp6sbXaQe3NL9t+IBXmnYxwkUI2Hw4bsp2Wvmx4yRQF1uAm"
+          crossorigin="anonymous"></script>
+  <script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js"
+          integrity="sha384-m08KidiNqLdpJqLq95G/LEi8Qvjl/xUYll3QILypMoQ65QorJ9Lvtp2RXYGBFj1y"
+          crossorigin="anonymous"></script>
 </head>
 <body>
   <div id="root"></div>
 
+  <!--
+    ── Script load order ───────────────────────────────────────────
+    Because this project uses Babel Standalone (no bundler), every
+    file runs in the global scope and must be loaded in dependency
+    order: primitives first, composers last.
+
+    Layer 0 — external shell (defines useTweaks, TweaksPanel, etc.)
+    Layer 1 — data & icons (no React deps beyond the global)
+    Layer 2 — hooks (depend on React globals)
+    Layer 3 — shared components (depend on layers 1 + 2)
+    Layer 4 — page sections (depend on layers 1–3)
+    Layer 5 — app root (depends on all of the above)
+  -->
+
+  <!-- Layer 0: Tweak panel shell -->
   <script type="text/babel" src="tweaks-panel.jsx"></script>
+
+  <!-- Layer 1: Data + Icons -->
+  <script type="text/babel" src="src/data.jsx"></script>
+  <script type="text/babel" src="src/icons.jsx"></script>
+
+  <!-- Layer 2: Hooks -->
+  <script type="text/babel" src="src/hooks.jsx"></script>
+
+  <!-- Layer 3: Shared components -->
+  <script type="text/babel" src="src/components/Photo.jsx"></script>
+  <script type="text/babel" src="src/components/HeroArt.jsx"></script>
+  <script type="text/babel" src="src/components/Nav.jsx"></script>
+  <script type="text/babel" src="src/components/MobileMenu.jsx"></script>
+  <script type="text/babel" src="src/components/Footer.jsx"></script>
+
+  <!-- Layer 4: Page sections (order mirrors visual page flow) -->
+  <script type="text/babel" src="src/sections/Hero.jsx"></script>
+  <script type="text/babel" src="src/sections/Servicos.jsx"></script>
+  <script type="text/babel" src="src/sections/Diferenciais.jsx"></script>
+  <script type="text/babel" src="src/sections/BeforeAfter.jsx"></script>
+  <script type="text/babel" src="src/sections/Testimonials.jsx"></script>
+  <script type="text/babel" src="src/sections/FAQ.jsx"></script>
+  <script type="text/babel" src="src/sections/Local.jsx"></script>
+  <script type="text/babel" src="src/sections/CtaForm.jsx"></script>
+
+  <!-- Layer 5: App root -->
   <script type="text/babel" src="app.jsx"></script>
 </body>
 </html>
