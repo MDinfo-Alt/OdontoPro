@@ -36,7 +36,7 @@
   font-weight: 500;
   color: var(--ink-900);
   letter-spacing: -0.01em;
-  flex-shrink: 0;
+  /* NOTE: sem flex-shrink:0 — deixa o flexbox negociar espaço em telas pequenas */
 }
 .brand-mark {
   width: 36px; height: 36px;
@@ -83,11 +83,19 @@
 }
 .menu-toggle svg { width: 18px; height: 18px; }
 
-/* ── Collapse at lg ──────────────────────────────────────────────── */
+/* ── Collapse at lg (tablet + mobile) ───────────────────────────── */
 @media (max-width: 1024px) {
   .nav-links,
   .nav-cta .btn-ghost { display: none; }
   .menu-toggle        { display: inline-flex; }
+}
+
+/* ── Small phone: Brand + hamburger only ─────────────────────────
+   Em telas ≤ 640 px o botão de WhatsApp da nav some — o mobile menu
+   já tem o CTA. Isso garante que o hamburger nunca transborde.        */
+@media (max-width: 640px) {
+  .nav-inner          { gap: 12px; }
+  .nav-cta .btn-primary { display: none; }
 }
 
 /* ── Mobile menu ─────────────────────────────────────────────────── */
